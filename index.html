@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyZen - Focus & Relax</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>StudyZen</h1>
+                <div class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+
+            <!-- Sound Controls -->
+            <div class="control-section">
+                <h2>Nature Sounds</h2>
+                <div class="sound-grid">
+                    <div class="sound-item" data-sound-url="sounds/rain2.mp3">
+                        <button class="remove-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="sound-icon">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <p>Rain</p>
+                        <div class="sound-status"></div>
+                        <input type="range" min="0" max="100" value="0" class="volume-slider" disabled>
+                        <audio preload="none" loop></audio>
+                    </div>
+                    <div class="sound-item" data-sound-url="sounds/rain.wav">
+                        <button class="remove-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="sound-icon">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <p>Ocean</p>
+                        <div class="sound-status"></div>
+                        <input type="range" min="0" max="100" value="0" class="volume-slider" disabled>
+                        <audio preload="none" loop></audio>
+                    </div>
+                    <div class="sound-item" data-sound-url="sounds/rain2.mp3">
+                        <button class="remove-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="sound-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <p>Fire</p>
+                        <div class="sound-status"></div>
+                        <input type="range" min="0" max="100" value="0" class="volume-slider" disabled>
+                        <audio preload="none" loop></audio>
+                    </div>
+                    <div class="sound-item"
+                        data-sound-url="https://cdn.pixabay.com/download/audio/2021/11/22/audio_d1626dca0c.mp3">
+                        <button class="remove-btn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="sound-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <p>Wind</p>
+                        <div class="sound-status"></div>
+                        <input type="range" min="0" max="100" value="0" class="volume-slider" disabled>
+                        <audio preload="none" loop></audio>
+                    </div>
+                </div>
+
+                <div class="custom-sound">
+                    <label for="sound-upload" class="upload-btn">
+                        <i class="fas fa-plus"></i> Add Custom Sound
+                    </label>
+                    <input type="file" id="sound-upload" accept="audio/*" hidden>
+                </div>
+            </div>
+
+            <!-- Background Controls -->
+            <div class="control-section">
+                <h2>Background</h2>
+                <div class="background-options">
+                    <div class="background-thumbnails">
+                        <div class="bg-item">
+                            <div class="bg-thumbnail active" style="background-image: url('images/nature1.jpg')"></div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-item">
+                            <div class="bg-thumbnail" style="background-image: url('images/nature2.jpg')"></div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-item">
+                            <div class="bg-thumbnail" style="background-image: url('images/nature3.jpg')"></div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="bg-item">
+                            <div class="bg-thumbnail" style="background-image: url('images/nature4.jpg')"></div>
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <label for="bg-upload" class="upload-btn">
+                        <i class="fas fa-image"></i> Upload Background
+                    </label>
+                    <input type="file" id="bg-upload" accept="image/*,video/*" hidden>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="timer-container">
+                <div class="round-counter">
+                    <i class="fas fa-trophy"></i>
+                    <span>Round <span id="round-number">0</span></span>
+                </div>
+                <div class="timer-display">
+                    <span id="minutes">25</span>:<span id="seconds">00</span>
+                </div>
+                <div class="timer-mode">
+                    <span id="timer-mode-text">Study Time</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="start-timer" class="timer-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="pause-timer" class="timer-btn">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <button id="reset-timer" class="timer-btn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                <div class="timer-settings">
+                    <div class="setting-group">
+                        <h3>Study Time</h3>
+                        <div class="time-options">
+                            <button class="time-option study-time" data-time="1">1 min</button>
+                            <button class="time-option study-time active" data-time="25">25 min</button>
+                            <button class="time-option study-time" data-time="30">30 min</button>
+                            <button class="time-option study-time" data-time="40">40 min</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>Break Time</h3>
+                        <div class="time-options">
+                            <button class="time-option break-time" data-time="1">1 min</button>
+                            <button class="time-option break-time active" data-time="5">5 min</button>
+                            <button class="time-option break-time" data-time="10">10 min</button>
+                            <button class="time-option break-time" data-time="15">15 min</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

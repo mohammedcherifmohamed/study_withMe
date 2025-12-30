@@ -1,0 +1,490 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: #1a1a1a url('images/nature1.jpg') center/cover no-repeat;
+    color: #fff;
+    transition: background-image 0.5s ease;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+}
+
+/* App Layout */
+.app-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-left: 45px;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    color: #ffd700;
+}
+
+/* Control Sections */
+.control-section {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.control-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+.control-section::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.control-section::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.control-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.control-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 300px;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    transition: margin-left 0.3s ease;
+}
+
+/* Timer */
+.timer-container {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 8rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.timer-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.timer-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.timer-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.setting-group h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+.time-options {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.time-option {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.time-option.active {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.round-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.round-counter i {
+    font-size: 1.8rem;
+}
+
+.timer-mode {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+/* Sound Grid */
+.sound-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+}
+
+.sound-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    position: relative;
+    padding-top: 1.5rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.sound-item:hover {
+    transform: translateY(-2px);
+}
+
+.sound-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sound-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #666;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: auto;
+    transition: background-color 0.3s ease;
+}
+
+/* Background Options */
+.control-section.backgrounds {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.background-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-right: 10px; /* Space for scrollbar */
+}
+
+.bg-thumbnail {
+    height: 60px;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.bg-thumbnail:hover {
+    transform: scale(1.05);
+}
+
+.bg-thumbnail.active {
+    border-color: #fff;
+}
+
+/* Upload Buttons */
+.upload-btn {
+    display: block;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.upload-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Volume Slider */
+.volume-slider {
+    width: 100%;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.volume-slider:not([disabled]) {
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        max-height: 50vh;
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        transform: translateY(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+        padding-bottom: calc(50vh + 2rem);
+    }
+    
+    .sidebar-toggle {
+        bottom: calc(50vh - 20px);
+        top: auto;
+    }
+
+    .timer-display {
+        font-size: 4rem;
+    }
+
+    .sound-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.sound-status.loading {
+    background-color: #ffd700;
+    animation: pulse 1s infinite;
+}
+
+.sound-status.ready {
+    background-color: #2ecc71;
+}
+
+.sound-status.error {
+    background-color: #e74c3c;
+}
+
+/* Remove Button */
+.remove-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+    background: rgba(231, 76, 60, 0.8);
+    transform: scale(1.1);
+}
+
+/* Background Items */
+.bg-item {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bg-item .remove-btn {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.bg-item:hover .remove-btn {
+    opacity: 1;
+}
+
+/* Video Background */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Custom Sound Upload */
+.custom-sound {
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+}
+
+.sound-toggle {
+    background: var(--accent-color);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    margin: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.sound-toggle:hover {
+    background: var(--accent-hover-color);
+}
+
+.sound-toggle i {
+    font-size: 14px;
+}
+
+/* Sidebar Toggle Button */
+.sidebar-toggle {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    z-index: 11;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: scale(1.1);
+}
+
+.sidebar-toggle i {
+    font-size: 1.2rem;
+} 
